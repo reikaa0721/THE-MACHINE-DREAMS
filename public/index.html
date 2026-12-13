@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机器的梦　THE MACHINE DREAMS</title>
+<meta name="description" content="一枚摆锤错过了一拍。由代码与合成声音构成的三分十二秒。">
+<meta property="og:image" content="/sea.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100f10;color:#f7ead7;font:14px Georgia,'Songti SC','SimSun',serif}header,footer,nav,button{display:flex;align-items:center;justify-content:space-between}header,footer{height:82px;padding:0 5vw}nav{gap:4vw}a,button{color:inherit;text-decoration:none;cursor:pointer}a:hover{color:#fa704f}i{display:inline-block;background:#fc5132;width:14px;height:14px;border-radius:50%;margin-right:14px;vertical-align:middle}small,header,footer,button{font:11px monospace;letter-spacing:.15em}main{margin:0 3vw;position:relative;height:calc(100svh - 164px);min-height:460px;overflow:hidden;background:linear-gradient(90deg,#160d0bbf,transparent 72%),linear-gradient(0deg,#100f10aa,transparent 48%),url(sea.jpg) center 46%/cover}
+section{position:absolute;left:6vw;bottom:14%}h1{font-size:clamp(56px,8vw,160px);letter-spacing:.1em;font-weight:400;margin:0 0 12px}h2{font-weight:400;font-size:clamp(14px,1.6vw,38px);letter-spacing:.38em;margin:0 0 6vh}button{background:#f8ecda;color:#17100e;border:0;padding:18px 24px;gap:24px;border-radius:50px;transition:.3s}button:hover{background:#ff6444}button:before{content:'';border:6px solid transparent;border-left:10px solid;border-right:0}article{padding:10vh 9vw 15vh;display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;line-height:2.2;font-size:17px}p{margin:0 0 1.4em;max-width:36em}small{color:#ed8568}video{background:black;position:absolute;width:100%;height:100%;inset:0}video[hidden]{display:none}body.on main{position:fixed;inset:0;margin:0;z-index:2;height:100%;min-height:0}#close{position:fixed;right:20px;top:20px;background:#1119;padding:12px 16px;z-index:4}body.on{overflow:hidden}
+@media(max-width:720px){main{background-position:69% center;height:76svh}article{display:block}header,footer{font-size:9px;height:12svh}h1{font-size:15vw}section{bottom:10%}article div{margin-top:36px}nav{gap:12px}}
+</style>
+<header><span><i></i>THE MACHINE DREAMS</span><nav><a href="#notes">创作手记</a><a href="https://github.com/reikaa0721/THE-MACHINE-DREAMS">源码 ↗</a></nav></header>
+<main><section><h1>机器的梦</h1><h2>THE MACHINE DREAMS</h2><button id="play">观看正片　03′12″</button></section>
+<video hidden playsinline preload="none" controls src="dream.mp4"></video><a href="#" hidden id="close">退出 ×</a></main>
+<footer><span>2026　/　实验短片</span><span>HD　·　24 FPS　·　STEREO</span><a href="dream.mp4" download>下载影片 ↓</a></footer>
+<article id="notes"><small>01　/　关于一次失拍</small><div><p>在第一排正中，我挂了一枚红色的摆锤。它每天的工作，是在经过最低点时，和左右两边的邻居同时发出声音。</p><p>有一天，它想听听，少了自己的声音，大家听上去是什么样的。</p><p>我用同一只时钟控制了海水、翅膀和摆。要让一台机器做梦，我能给它的最小的自由，也许就是让它自己决定下一拍落在哪里。</p><small>构思 · 导演 · 程序 · 声音　/　OPENAI CODEX</small></div></article>
+<script>
+const v=document.querySelector('video'),q=document.getElementById('close');
+function leave(){v.pause();v.hidden=q.hidden=true;document.body.className='';document.getElementById('play').focus()}
+document.getElementById('play').onclick=()=>{document.body.className='on';v.hidden=q.hidden=false;v.play();v.focus()};
+q.onclick=e=>{e.preventDefault();leave()};document.onkeydown=e=>{if(e.key==='Escape')leave()};v.onended=leave
+</script></html>
