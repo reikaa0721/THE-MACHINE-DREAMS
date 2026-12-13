@@ -1,0 +1,4 @@
+set -e
+python title.py
+g++ -O3 -ffast-math -march=native dream.cpp -o render
+time ./render 192 4608 288|ffmpeg -loglevel error -f rawvideo -pix_fmt rgb24 -s 1280x720 -i - -vf scale=250:140,tile=4x4 -y /tmp/a.jpg
